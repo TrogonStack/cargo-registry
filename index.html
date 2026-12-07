@@ -18,12 +18,13 @@
   --line: #e6e3dc;
   --blue: #00299d;
   --red: #c90000;
-  --green: #1d9e2e;
-  --green-text: #157a22;
+  --green: #098125;
+  --green-text: #0a6b20;
+  --blue-fill: #00299d;
   --code-bg: #070b24;
   --code-text: #e8ecf7;
   --code-key: #9db2ff;
-  --code-str: #7fe08c;
+  --code-str: #6dbb78;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -32,10 +33,11 @@
     --text: #eef1f8;
     --muted: #a3aabd;
     --line: #222a4d;
-    --blue: #6f8dff;
+    --blue: #3b6bff;
+    --blue-fill: #0a3ad8;
     --red: #ff5252;
-    --green: #3fcf55;
-    --green-text: #3fcf55;
+    --green: #098125;
+    --green-text: #4fae5c;
     --code-bg: #04061a;
   }
 }
@@ -64,7 +66,7 @@ h1 .accent { color: var(--blue); }
 .hero-art img { width: 100%; max-width: 300px; height: auto; filter: drop-shadow(0 18px 30px rgba(15, 20, 36, 0.18)); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px; }
-.btn.primary { background: var(--blue); color: #fff; }
+.btn.primary { background: var(--blue-fill); color: #fff; }
 .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
 section { padding: 40px 0; border-top: 1px solid var(--line); }
 h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 8px; }
@@ -72,7 +74,7 @@ h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 8px; }
 .steps { display: grid; gap: 20px; }
 .step { display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
 .num { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
-.step:nth-child(1) .num { background: var(--blue); }
+.step:nth-child(1) .num { background: var(--blue-fill); }
 .step:nth-child(2) .num { background: var(--red); }
 .step:nth-child(3) .num { background: var(--green); }
 .step h3 { margin: 4px 0 6px; font-size: 17px; }
@@ -135,7 +137,7 @@ footer a { color: var(--muted); }
           <div class="num">1</div>
           <div>
             <h3>Register the registry</h3>
-            <p>Add this to <code>.cargo/config.toml</code> in your project, or to <code>~/.cargo/config.toml</code> for every project.</p>
+            <p>Add this to <code>.cargo/config.toml</code> in your project, or to <code>~/.cargo/config.toml</code> for every project. See <a href="https://doc.rust-lang.org/cargo/reference/registries.html#using-an-alternate-registry">Using an alternate registry</a> in the Cargo Book.</p>
             <div class="code"><button class="copy" data-copy="cfg">Copy</button><pre id="cfg"><span class="k">[registries.trogonstack]</span>
 index = <span class="s">"sparse+https://trogonstack.github.io/cargo-registry/"</span></pre></div>
           </div>
@@ -185,7 +187,7 @@ my_crate = { version = <span class="s">"1"</span>, registry = <span class="s">"t
 
   <footer>
     <span>TrogonStack Cargo Registry</span>
-    <span><a href="https://github.com/TrogonStack/cargo-registry">Source</a> &middot; <a href="https://github.com/TrogonStack/cargo-registry/tree/main/docs">Docs</a> &middot; <a href="https://github.com/TrogonStack">TrogonStack on GitHub</a></span>
+    <span><a href="https://github.com/TrogonStack/cargo-registry">Source</a> &middot; <a href="https://github.com/TrogonStack/cargo-registry/tree/main/docs">Docs</a> &middot; <a href="https://doc.rust-lang.org/cargo/reference/registries.html">Cargo registries</a> &middot; <a href="https://github.com/TrogonStack">TrogonStack on GitHub</a></span>
   </footer>
 </div>
 <script>

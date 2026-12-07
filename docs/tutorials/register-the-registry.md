@@ -30,3 +30,5 @@ This walks through registering the TrogonStack registry in a new project and dep
    ```
 
    Cargo fetches the index from GitHub Pages and downloads the archive from a GitHub Release of this repository. `Cargo.lock` records `registry+sparse+https://trogonstack.github.io/cargo-registry/` as the source.
+
+To learn more about how Cargo works with registries like this one, read [Registries](https://doc.rust-lang.org/cargo/reference/registries.html) in the Cargo Book.
