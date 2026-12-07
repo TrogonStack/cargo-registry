@@ -48,16 +48,17 @@ class VerifyTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
-    def run_verify(self, tag="v0.1.0", repo="Org/demo.rs", commit=SHA):
+    def run_verify(self, tag="demo@v0.1.0", repo="Org/demo.rs", commit=SHA):
         return verify_crate.verify(self.dir, repo, tag, commit, self.publishers)
 
     def test_ok(self):
         make_crate(self.dir)
         self.assertEqual(self.run_verify(), ("demo", "0.1.0"))
 
-    def test_tag_without_v(self):
+    def test_tag_without_name(self):
         make_crate(self.dir)
-        self.assertEqual(self.run_verify(tag="0.1.0"), ("demo", "0.1.0"))
+        with self.assertRaisesRegex(verify_crate.VerifyError, "expected demo@v0.1.0"):
+            self.run_verify(tag="v0.1.0")
 
     def test_no_crate(self):
         with self.assertRaisesRegex(verify_crate.VerifyError, "exactly one .crate"):
@@ -82,8 +83,8 @@ class VerifyTest(unittest.TestCase):
 
     def test_version_mismatch(self):
         make_crate(self.dir)
-        with self.assertRaisesRegex(verify_crate.VerifyError, "does not match tag"):
-            self.run_verify(tag="v0.2.0")
+        with self.assertRaisesRegex(verify_crate.VerifyError, "expected demo@v0.1.0"):
+            self.run_verify(tag="demo@v0.2.0")
 
     def test_commit_mismatch(self):
         make_crate(self.dir)
