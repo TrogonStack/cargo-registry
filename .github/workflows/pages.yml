@@ -36,7 +36,7 @@ jobs:
           site="$RUNNER_TEMP/site"
           mkdir -p "$site"
           git ls-files -z \
-            | grep -zvE '^(\.github/|scripts/|tests/|README\.md$|publishers\.json$|\.gitignore$)' \
+            | grep -zvE '^(\.github/|scripts/|tests/|README\.md$|CONTRIBUTING\.md$|publishers\.json$|\.gitignore$)' \
             | xargs -0 cp --parents -t "$site"
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
