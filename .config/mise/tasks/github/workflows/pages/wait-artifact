@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Wait until this run's github-pages artifact is listed"
+set -euo pipefail
+
+: "${GITHUB_REPOSITORY:?}" "${GITHUB_RUN_ID:?}"
+for _ in $(seq 1 30); do
+  count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count)
+  [ "$count" -gt 0 ] && exit 0
+  sleep 2
+done
+echo "github-pages artifact not listed after 60s" >&2
+exit 1
