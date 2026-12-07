@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Require a provenance attestation from the source repository, built from the tagged commit"
+set -euo pipefail
+
+: "${REPOSITORY:?}" "${TAG:?}" "${RUNNER_TEMP:?}"
+commit=$(gh api "repos/$REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
+for file in "$RUNNER_TEMP"/crate/*.crate; do
+  gh attestation verify "$file" \
+    --repo "$REPOSITORY" \
+    --source-digest "$commit" \
+    --deny-self-hosted-runners
+done

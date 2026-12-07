@@ -174,7 +174,7 @@ my_crate = { version = <span class="s">"1"</span>, registry = <span class="s">"t
         <div class="card">
           <div class="bar" style="background: var(--red)"></div>
           <h3>Verified source</h3>
-          <p>Each archive must come from a clean build of the exact commit its release tag points to, in the one repository allowed to publish it.</p>
+          <p>Each archive carries Sigstore provenance attestations from the repository that built it and from this registry, tied to the tagged commit. <a href="https://github.com/TrogonStack/cargo-registry/blob/main/docs/how-tos/verify-a-crate.md">Verify one yourself</a>.</p>
         </div>
         <div class="card">
           <div class="bar" style="background: var(--green)"></div>

@@ -17,10 +17,11 @@
 
 3. Give the crate repository's releaser app `Actions: Read and write` on this repository, so it can start the publish workflow.
 
-4. After the crate repository creates a release, package the crate from the tag, attach the `.crate` to that release, and start the publish workflow:
+4. After the crate repository creates a release, package the crate from the tag, attest it, attach the `.crate` to that release, and start the publish workflow. The job needs `id-token: write` and `attestations: write`, and must run on a GitHub-hosted runner at the commit the tag points to:
 
    ```sh
    cargo package
+   # actions/attest-build-provenance with subject-path: target/package/*.crate
    gh release upload "$TAG" target/package/*.crate --clobber
    gh workflow run publish.yml -R TrogonStack/cargo-registry \
      -f repository="$GITHUB_REPOSITORY" -f tag="$TAG"
