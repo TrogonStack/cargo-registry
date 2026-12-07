@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Copy only the index files into the site directory"
+set -euo pipefail
+
+: "${SITE:?}"
+cd "$MISE_PROJECT_ROOT"
+mkdir -p "$SITE"
+# Cargo's sparse layout: 1/<name>, 2/<name>, 3/<c>/<name>, <ab>/<cd>/<name>.
+git ls-files \
+  | grep -E '^(config\.json|\.nojekyll|[12]/[^/]+|3/[^/]/[^/]+|[^/.]{2}/[^/]{2}/[^/]+)$' \
+  | while IFS= read -r file; do
+      mkdir -p "$SITE/$(dirname "$file")"
+      cp "$file" "$SITE/$file"
+    done

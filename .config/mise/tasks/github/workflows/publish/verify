@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Check the crate against the source repository and tag"
+set -euo pipefail
+
+: "${REPOSITORY:?}" "${TAG:?}" "${RUNNER_TEMP:?}" "${GITHUB_OUTPUT:?}"
+cd "$MISE_PROJECT_ROOT"
+commit=$(gh api "repos/$REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
+python3 -m cargo_registry.verify_crate "$RUNNER_TEMP/crate" \
+  --repository "$REPOSITORY" --tag "$TAG" --commit "$commit"
+echo "file=$(ls "$RUNNER_TEMP"/crate/*.crate)" >> "$GITHUB_OUTPUT"

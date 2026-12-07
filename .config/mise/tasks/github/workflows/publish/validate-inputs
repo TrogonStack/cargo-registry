@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Reject a source repository or tag that is not a plain name"
+set -euo pipefail
+
+: "${REPOSITORY:?}" "${TAG:?}"
+[[ "$REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "invalid repository: $REPOSITORY" >&2; exit 1; }
+[[ "$TAG" =~ ^[A-Za-z0-9_.+-]+$ ]] || { echo "invalid tag: $TAG" >&2; exit 1; }

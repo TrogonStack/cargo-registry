@@ -9,10 +9,9 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
-import add_crate  # noqa: E402
-import verify_crate  # noqa: E402
+from cargo_registry import add_crate, verify_crate  # noqa: E402
 
 SHA = "a" * 40
 MANIFEST = """[package]
@@ -126,7 +125,8 @@ class AddCrateTest(unittest.TestCase):
     def add(self, crate):
         env = {k: v for k, v in os.environ.items() if k != "GITHUB_OUTPUT"}
         return subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "add_crate.py"), str(crate), "--index-root", str(self.index)],
+            [sys.executable, "-m", "cargo_registry.add_crate", str(crate), "--index-root", str(self.index)],
+            cwd=ROOT,
             capture_output=True,
             text=True,
             env=env,

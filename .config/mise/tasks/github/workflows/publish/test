@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Run the offline tests before touching the index"
+#MISE depends=["test"]
+set -euo pipefail

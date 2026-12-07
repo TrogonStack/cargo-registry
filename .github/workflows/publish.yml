@@ -32,55 +32,38 @@ jobs:
       changed: ${{ steps.index.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          install: false
+          cache: false
 
       - name: Validate inputs
-        run: |
-          [[ "$REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "invalid repository"; exit 1; }
-          [[ "$TAG" =~ ^[A-Za-z0-9_.+-]+$ ]] || { echo "invalid tag"; exit 1; }
+        run: mise run github:workflows:publish:validate-inputs
 
       - name: Run offline tests
-        run: python3 -m unittest discover -s tests
+        run: mise run github:workflows:publish:test
 
       - name: Download crate from the source release
-        run: |
-          mkdir -p "$RUNNER_TEMP/crate"
-          gh release download "$TAG" -R "$REPOSITORY" -p '*.crate' -D "$RUNNER_TEMP/crate"
+        run: mise run github:workflows:publish:download
 
       - name: Verify crate
         id: verify
-        run: |
-          commit=$(gh api "repos/$REPOSITORY/commits/refs/tags/$TAG" --jq .sha)
-          python3 scripts/verify_crate.py "$RUNNER_TEMP/crate" \
-            --repository "$REPOSITORY" --tag "$TAG" --commit "$commit"
-          echo "file=$(ls "$RUNNER_TEMP"/crate/*.crate)" >> "$GITHUB_OUTPUT"
+        run: mise run github:workflows:publish:verify
 
       - name: Add to index (working tree only)
         id: index
         env:
           FILE: ${{ steps.verify.outputs.file }}
-        run: python3 scripts/add_crate.py "$FILE"
+        run: mise run github:workflows:publish:index
 
       - name: Release in this repository
         env:
           NAME: ${{ steps.index.outputs.name }}
           VERSION: ${{ steps.index.outputs.version }}
           FILE: ${{ steps.verify.outputs.file }}
-        run: |
-          release="$NAME-$VERSION"
-          if gh release view "$release" >/dev/null 2>&1; then
-            mkdir -p "$RUNNER_TEMP/existing"
-            gh release download "$release" -p '*.crate' -D "$RUNNER_TEMP/existing"
-            want=$(sha256sum "$FILE" | cut -d' ' -f1)
-            have=$(sha256sum "$RUNNER_TEMP/existing/$release.crate" | cut -d' ' -f1)
-            if [ "$want" != "$have" ]; then
-              echo "release $release exists with a different archive ($have != $want)"
-              exit 1
-            fi
-            echo "release $release already exists with the same archive"
-          else
-            gh release create "$release" "$FILE" --title "$release" \
-              --notes "Source: https://github.com/$REPOSITORY/releases/tag/$TAG"
-          fi
+        run: mise run github:workflows:publish:release
 
       - name: Commit index through the API
         if: steps.index.outputs.changed == 'true'
@@ -88,15 +71,7 @@ jobs:
           NAME: ${{ steps.index.outputs.name }}
           VERSION: ${{ steps.index.outputs.version }}
           INDEX_PATH: ${{ steps.index.outputs.path }}
-        run: |
-          args=(-X PUT "repos/$GITHUB_REPOSITORY/contents/$INDEX_PATH"
-            -f message="chore: publish $NAME $VERSION"
-            -f branch=main
-            -f content="$(base64 -w0 "$INDEX_PATH")")
-          if sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$INDEX_PATH?ref=main" --jq .sha 2>/dev/null); then
-            args+=(-f sha="$sha")
-          fi
-          gh api "${args[@]}"
+        run: mise run github:workflows:publish:commit-index
 
   pages:
     needs: publish

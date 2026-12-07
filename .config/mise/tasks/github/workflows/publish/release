@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="Attach the crate to a release here, or confirm the existing one matches"
+set -euo pipefail
+
+: "${NAME:?}" "${VERSION:?}" "${FILE:?}" "${REPOSITORY:?}" "${TAG:?}" "${RUNNER_TEMP:?}"
+release="$NAME-$VERSION"
+if gh release view "$release" >/dev/null 2>&1; then
+  mkdir -p "$RUNNER_TEMP/existing"
+  gh release download "$release" -p '*.crate' -D "$RUNNER_TEMP/existing"
+  want=$(sha256sum "$FILE" | cut -d' ' -f1)
+  have=$(sha256sum "$RUNNER_TEMP/existing/$release.crate" | cut -d' ' -f1)
+  if [ "$want" != "$have" ]; then
+    echo "release $release exists with a different archive ($have != $want)" >&2
+    exit 1
+  fi
+  echo "release $release already exists with the same archive"
+else
+  gh release create "$release" "$FILE" --title "$release" \
+    --notes "Source: https://github.com/$REPOSITORY/releases/tag/$TAG"
+fi

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Download the crate from the source release"
+set -euo pipefail
+
+: "${REPOSITORY:?}" "${TAG:?}" "${RUNNER_TEMP:?}"
+mkdir -p "$RUNNER_TEMP/crate"
+gh release download "$TAG" -R "$REPOSITORY" -p '*.crate' -D "$RUNNER_TEMP/crate"

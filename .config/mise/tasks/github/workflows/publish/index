@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Add the crate to the index in the working tree"
+set -euo pipefail
+
+: "${FILE:?}"
+cd "$MISE_PROJECT_ROOT"
+python3 -m cargo_registry.add_crate "$FILE"
