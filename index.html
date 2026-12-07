@@ -16,25 +16,27 @@
   --text: #15171c;
   --muted: #5b6070;
   --line: #e6e3dc;
-  --blue: #1e3fae;
-  --red: #d7262b;
-  --green: #1f8a3b;
-  --code-bg: #0f1424;
+  --blue: #00299d;
+  --red: #c90000;
+  --green: #1d9e2e;
+  --green-text: #157a22;
+  --code-bg: #070b24;
   --code-text: #e8ecf7;
-  --code-key: #8fb4ff;
-  --code-str: #8ee09f;
+  --code-key: #9db2ff;
+  --code-str: #7fe08c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c0f17;
-    --surface: #141927;
+    --bg: #070a1c;
+    --surface: #0f1430;
     --text: #eef1f8;
     --muted: #a3aabd;
-    --line: #262d40;
-    --blue: #7c9bff;
-    --red: #ff6b6f;
-    --green: #5fd27e;
-    --code-bg: #070a12;
+    --line: #222a4d;
+    --blue: #6f8dff;
+    --red: #ff5252;
+    --green: #3fcf55;
+    --green-text: #3fcf55;
+    --code-bg: #04061a;
   }
 }
 * { box-sizing: border-box; }
@@ -54,7 +56,7 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
 nav a:hover { color: var(--text); }
 .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: 48px 0 56px; }
-.eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+.eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-text); margin-bottom: 12px; }
 h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; }
 h1 .accent { color: var(--blue); }
 .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
