@@ -17,7 +17,7 @@
 
 3. Give the crate repository's releaser app `Actions: Read and write` on this repository, so it can start the publish workflow.
 
-4. After the crate repository creates a release, package the crate from the tag, attest it, attach the `.crate` to that release, and start the publish workflow. The job needs `id-token: write` and `attestations: write`, and must run on a GitHub-hosted runner at the commit the tag points to:
+4. After the crate repository creates a release tagged `<crate>@v<version>` (see the [tag ADR](https://github.com/straw-hat-team/adr/blob/main/src/adrs/6193134117/README.md)), package the crate from the tag, attest it, attach the `.crate` to that release, and start the publish workflow. The job needs `id-token: write` and `attestations: write`, and must run on a GitHub-hosted runner at the commit the tag points to:
 
    ```sh
    cargo package

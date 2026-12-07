@@ -4,12 +4,12 @@ set -euo pipefail
 
 : "${NAME:?}" "${VERSION:?}" "${FILE:?}" "${REPOSITORY:?}" "${TAG:?}" "${RUNNER_TEMP:?}"
 release="$NAME@v$VERSION"
-archive="$NAME-$VERSION.crate"
+asset="$NAME-$VERSION.crate"
 want=$(sha256sum "$FILE" | cut -d' ' -f1)
 if gh release view "$release" >/dev/null 2>&1; then
   mkdir -p "$RUNNER_TEMP/existing"
   gh release download "$release" -p '*.crate' -D "$RUNNER_TEMP/existing"
-  have=$(sha256sum "$RUNNER_TEMP/existing/$archive" | cut -d' ' -f1)
+  have=$(sha256sum "$RUNNER_TEMP/existing/$asset" | cut -d' ' -f1)
   if [ "$want" != "$have" ]; then
     echo "release $release exists with a different archive ($have != $want)" >&2
     exit 1
