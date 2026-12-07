@@ -1,4 +1,4 @@
 {
-  "dl": "https://github.com/TrogonStack/cargo-registry/releases/download/{crate}-{version}/{crate}-{version}.crate",
+  "dl": "https://github.com/TrogonStack/cargo-registry/releases/download/{crate}@v{version}/{crate}-{version}.crate",
   "api": null
 }

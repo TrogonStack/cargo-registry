@@ -10,7 +10,7 @@ The script reads the normalized manifest inside the archive with
 the crate's index file. Published versions are never rewritten: a version
 already listed with the same cksum is a no-op (exit 0), and one listed with a
 different cksum is an error. Uploading the archive itself to the matching
-GitHub Release (tag `{crate}-{version}`) is a separate step.
+GitHub Release (tag `{crate}@v{version}`) is a separate step.
 
 When GITHUB_OUTPUT is set, the script writes `name`, `version`, `path`
 (the index file, joined to the index root) and `changed` (true or false).
