@@ -22,4 +22,11 @@ In CI you can skip the config file and set `CARGO_REGISTRIES_TROGONSTACK_INDEX=s
 
 A version can take up to about 10 minutes to show up after its release, while GitHub Pages refreshes its cache. Published versions are never changed or removed, so a `Cargo.lock` that pins one keeps working.
 
+## Documentation
+
+- [Tutorials](docs/tutorials/README.md)
+- [How-tos](docs/how-tos/README.md)
+- [References](docs/references/README.md)
+- [Explanations](docs/explanations/README.md)
+
 To publish a crate here, see [CONTRIBUTING.md](CONTRIBUTING.md).

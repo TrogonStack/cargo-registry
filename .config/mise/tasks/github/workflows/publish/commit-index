@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Commit the index entry through the contents API, which GitHub signs"
+set -euo pipefail
+
+: "${NAME:?}" "${VERSION:?}" "${INDEX_PATH:?}" "${GITHUB_REPOSITORY:?}"
+cd "$MISE_PROJECT_ROOT"
+args=(-X PUT "repos/$GITHUB_REPOSITORY/contents/$INDEX_PATH"
+  -f message="chore: publish $NAME $VERSION"
+  -f branch=main
+  -f content="$(base64 -w0 "$INDEX_PATH")")
+if sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$INDEX_PATH?ref=main" --jq .sha 2>/dev/null); then
+  args+=(-f sha="$sha")
+fi
+gh api "${args[@]}"

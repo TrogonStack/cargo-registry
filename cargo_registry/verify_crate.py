@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that a .crate file may be published to this registry.
 
-Usage: scripts/verify_crate.py DIR --repository OWNER/REPO --tag TAG
+Usage: python3 -m cargo_registry.verify_crate DIR --repository OWNER/REPO --tag TAG
            --commit SHA [--publishers publishers.json]
 
 DIR must hold exactly one .crate file. Checks, in order:

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Run the offline tests"
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+python3 -m unittest discover -s tests

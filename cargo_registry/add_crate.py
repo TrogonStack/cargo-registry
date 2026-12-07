@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add a packaged .crate file to this sparse Cargo registry index.
 
-Usage: scripts/add_crate.py path/to/name-version.crate [--index-root DIR]
+Usage: python3 -m cargo_registry.add_crate path/to/name-version.crate [--index-root DIR]
 
 The script reads the normalized manifest inside the archive with
 `cargo metadata`, builds the index line Cargo expects, and appends it to
