@@ -3,6 +3,8 @@
 
 Usage: python3 -m cargo_registry.add_crate path/to/name-version.crate [--index-root DIR]
 
+The index root defaults to `index/`, the directory GitHub Pages serves the index from.
+
 The script reads the normalized manifest inside the archive with
 `cargo metadata`, builds the index line Cargo expects, and appends it to
 the crate's index file. Published versions are never rewritten: a version
@@ -11,7 +13,7 @@ different cksum is an error. Uploading the archive itself to the matching
 GitHub Release (tag `{crate}-{version}`) is a separate step.
 
 When GITHUB_OUTPUT is set, the script writes `name`, `version`, `path`
-(index file relative to the index root) and `changed` (true or false).
+(the index file, joined to the index root) and `changed` (true or false).
 """
 
 import argparse
@@ -142,7 +144,7 @@ def write_outputs(**values) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("crate_file", type=pathlib.Path)
-    parser.add_argument("--index-root", type=pathlib.Path, default=pathlib.Path("."))
+    parser.add_argument("--index-root", type=pathlib.Path, default=pathlib.Path("index"))
     args = parser.parse_args()
 
     cksum = hashlib.sha256(args.crate_file.read_bytes()).hexdigest()
@@ -153,7 +155,7 @@ def main() -> None:
 
     rel = index_path(pkg["name"])
     target = args.index_root / rel
-    outputs = {"name": pkg["name"], "version": pkg["version"], "path": rel.as_posix()}
+    outputs = {"name": pkg["name"], "version": pkg["version"], "path": target.as_posix()}
 
     existing = find_existing(target, pkg["version"])
     if existing is not None:
