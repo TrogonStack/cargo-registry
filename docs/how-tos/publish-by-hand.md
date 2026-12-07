@@ -1,6 +1,6 @@
 # Publish a version by hand
 
-Use this to retry a failed publish, or to publish a release made before automation existed. The source release must already have exactly one `.crate` attached.
+Use this to retry a failed publish. The source release must already have exactly one `.crate` attached, attested by the source repository's workflow.
 
 ```sh
 gh workflow run publish.yml -R TrogonStack/cargo-registry \

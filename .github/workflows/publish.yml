@@ -27,6 +27,10 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     timeout-minutes: 15
     outputs:
       changed: ${{ steps.index.outputs.changed }}
@@ -48,6 +52,9 @@ jobs:
       - name: Download crate from the source release
         run: mise run github:workflows:publish:download
 
+      - name: Verify provenance attestation
+        run: mise run github:workflows:publish:verify-attestation
+
       - name: Verify crate
         id: verify
         run: mise run github:workflows:publish:verify
@@ -64,6 +71,13 @@ jobs:
           VERSION: ${{ steps.index.outputs.version }}
           FILE: ${{ steps.verify.outputs.file }}
         run: mise run github:workflows:publish:release
+
+      # Vouches that this registry checked and served these exact bytes.
+      - name: Attest the registry copy
+        if: steps.index.outputs.changed == 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.verify.outputs.file }}
 
       - name: Commit index through the API
         if: steps.index.outputs.changed == 'true'
