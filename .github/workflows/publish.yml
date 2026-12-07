@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       tag:
-        description: Release tag in the source repository, for example v0.1.0
+        description: Release tag in the source repository, for example my_crate@v0.1.0
         required: true
         type: string
 

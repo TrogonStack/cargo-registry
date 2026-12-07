@@ -7,7 +7,7 @@ Usage: python3 -m cargo_registry.verify_crate DIR --repository OWNER/REPO --tag 
 DIR must hold exactly one .crate file. Checks, in order:
   - the crate name is listed in publishers.json for the given repository
   - the archive file name matches the name and version in its manifest
-  - the version equals the tag minus a leading "v"
+  - the tag is exactly "<name>@v<version>"
   - git.sha1 in .cargo_vcs_info.json equals --commit (the commit the tag
     points to, resolved by the caller)
   - the archive was not built from a dirty tree
@@ -68,9 +68,9 @@ def verify(crate_dir: pathlib.Path, repository: str, tag: str, commit: str, publ
     if allowed != repository:
         raise VerifyError(f"crate {name} may only be published from {allowed}, not {repository}")
 
-    expected_version = tag[1:] if tag.startswith("v") else tag
-    if version != expected_version:
-        raise VerifyError(f"crate version {version} does not match tag {tag}")
+    expected_tag = f"{name}@v{version}"
+    if tag != expected_tag:
+        raise VerifyError(f"tag {tag} does not match the crate: expected {expected_tag}")
 
     try:
         vcs = json.loads(vcs_raw)

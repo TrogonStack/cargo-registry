@@ -3,7 +3,7 @@
 Download the archive from this repository's release and check both attestations with the [GitHub CLI](https://cli.github.com/):
 
 ```sh
-gh release download my_crate-1.2.3 -R TrogonStack/cargo-registry -p '*.crate'
+gh release download my_crate@v1.2.3 -R TrogonStack/cargo-registry -p '*.crate'
 gh attestation verify my_crate-1.2.3.crate --repo TrogonStack/my_crate
 gh attestation verify my_crate-1.2.3.crate --repo TrogonStack/cargo-registry
 ```
