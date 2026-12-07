@@ -7,7 +7,7 @@ cd "$MISE_PROJECT_ROOT"
 mkdir -p "$SITE"
 # Cargo's sparse layout: 1/<name>, 2/<name>, 3/<c>/<name>, <ab>/<cd>/<name>.
 git ls-files \
-  | grep -E '^(config\.json|index\.html|\.nojekyll|[12]/[^/]+|3/[^/]/[^/]+|[^/.]{2}/[^/]{2}/[^/]+)$' \
+  | grep -E '^(config\.json|index\.html|logo\.png|\.nojekyll|[12]/[^/]+|3/[^/]/[^/]+|[^/.]{2}/[^/]{2}/[^/]+)$' \
   | while IFS= read -r file; do
       mkdir -p "$SITE/$(dirname "$file")"
       cp "$file" "$SITE/$file"
