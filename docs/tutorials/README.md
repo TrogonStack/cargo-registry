@@ -1,3 +1,3 @@
 # Tutorials
 
-- [Depend on your first crate](first-crate.md)
+- [Register the registry in a project](register-the-registry.md)

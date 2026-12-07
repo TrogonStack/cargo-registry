@@ -4,7 +4,7 @@ Use this to retry a failed publish, or to publish a release made before automati
 
 ```sh
 gh workflow run publish.yml -R TrogonStack/cargo-registry \
-  -f repository=TrogonStack/embedded_nats_server.rs -f tag=v0.1.0
+  -f repository=TrogonStack/<repository> -f tag=<tag>
 ```
 
 This is the same workflow automation uses, so it runs the same checks. Running it again for a version that is already published does nothing.

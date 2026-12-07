@@ -4,7 +4,7 @@
 
    ```json
    {
-     "embedded_nats_server": "TrogonStack/embedded_nats_server.rs"
+     "my_crate": "TrogonStack/my_crate"
    }
    ```
 
@@ -25,5 +25,3 @@
    gh workflow run publish.yml -R TrogonStack/cargo-registry \
      -f repository="$GITHUB_REPOSITORY" -f tag="$TAG"
    ```
-
-   [embedded_nats_server.rs](https://github.com/TrogonStack/embedded_nats_server.rs/blob/main/.github/workflows/release-please.yml) runs these steps in its release-please workflow.

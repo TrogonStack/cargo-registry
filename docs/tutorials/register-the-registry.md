@@ -1,6 +1,6 @@
-# Depend on your first crate
+# Register the registry in a project
 
-This walks through adding `embedded_nats_server` from the TrogonStack registry to a new project.
+This walks through registering the TrogonStack registry in a new project and depending on a crate from it. Replace `my_crate` and its version with the crate you want.
 
 1. Create a project:
 
@@ -20,7 +20,7 @@ This walks through adding `embedded_nats_server` from the TrogonStack registry t
 
    ```toml
    [dependencies]
-   embedded_nats_server = { version = "0.1", registry = "trogonstack" }
+   my_crate = { version = "1", registry = "trogonstack" }
    ```
 
 4. Build:

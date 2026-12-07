@@ -4,10 +4,10 @@
 
 ## Inputs
 
-| Input        | Example                               | Meaning                                    |
-| ------------ | ------------------------------------- | ------------------------------------------ |
-| `repository` | `TrogonStack/embedded_nats_server.rs` | Repository whose release holds the crate   |
-| `tag`        | `v0.1.0`                              | Release tag in that repository             |
+| Input        | Example                | Meaning                                  |
+| ------------ | ---------------------- | ---------------------------------------- |
+| `repository` | `TrogonStack/my_crate` | Repository whose release holds the crate |
+| `tag`        | `v1.2.3`               | Release tag in that repository           |
 
 ## Checks
 
