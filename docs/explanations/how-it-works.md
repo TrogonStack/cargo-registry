@@ -2,7 +2,7 @@
 
 The registry is two things GitHub already hosts: a static index and release assets.
 
-The index is Cargo's sparse format, files under `1/`, `2/`, `3/` and two-letter directories, plus `config.json`. GitHub Pages serves them from `main`. Only those files are deployed; the code that maintains them stays out of the site.
+The index is Cargo's sparse format, files under `1/`, `2/`, `3/` and two-letter directories, plus `config.json`. They live in `index/`, and GitHub Pages serves them from `main` at the site root, alongside the landing page in `site/`. Nothing else in the repository is deployed.
 
 Each archive is attached to a release of this repository tagged `{crate}-{version}`, and `config.json` points Cargo's downloads there. There is no API, so `cargo publish` is not used; the publish workflow is the only way in.
 

@@ -35,8 +35,7 @@ jobs:
           install: false
           cache: false
 
-      # Serve only the index, not the tooling that maintains it.
-      - name: Collect the index
+      - name: Assemble the site
         env:
           SITE: ${{ runner.temp }}/site
         run: mise run github:workflows:pages:collect
