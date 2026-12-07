@@ -91,6 +91,7 @@ jobs:
     needs: publish
     if: needs.publish.outputs.changed == 'true'
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
