@@ -1,3 +1,4 @@
 {
-  "embedded_nats_server": "TrogonStack/embedded_nats_server.rs"
+  "embedded_nats_server": "TrogonStack/embedded_nats_server.rs",
+  "trogon_nats": "TrogonStack/rusty-monorepo"
 }
